@@ -1,44 +1,99 @@
-# Chess Uz
+# Easychess
 
-Telegram bot va Telegram Mini App orqali shaxmat o‘ynash loyihasi. Stack: Python 3.11, aiogram 3, FastAPI, SQLAlchemy, SQLite, python-chess, Stockfish, Vite, chess.js va Chessground.
+A clean, responsive chess web app built with **React, TypeScript, Tailwind CSS and Vite**. The interface is organized into separate pages and is designed to work well on desktop and mobile, including Telegram Mini Apps.
 
-## Ishlaydigan imkoniyatlar
-- Telegram WebApp initData imzosini serverda tekshirish.
-- Stockfish botiga qarshi o‘yin (8 daraja), server tomonda python-chess bilan yurish tekshiruvi.
-- Do‘stga taklif havolasi yuborish va Mini App orqali partiyaga qo‘shilish.
-- Tasodifiy raqib qidirish: navbatda kutish va raqib qo‘shilganda WebSocket orqali yangilanish.
-- Yurishlar, PGN, taslim bo‘lish, durang taklifi/qabul qilish.
-- Partiya tugaganda natija va ELO statistikalarini yangilash (online partiyalar uchun).
-- Profil, partiyalar tarixi va reyting jadvali API.
-- REST API, Telegram webhook va autentifikatsiyalangan WebSocket.
-- Light/dark theme, Telegram safe-area, haptic feedback va responsive Mini App.
+## Tech stack
 
-## Render sozlash
-1. Render Blueprint orqali chess-uz-api va chess-uz-web servislarini yarating.
-2. chess-uz-api servisida BOT_TOKEN ni BotFather tokeni bilan to‘ldiring. Tokenni GitHub’ga yozmang.
-3. TELEGRAM_WEBHOOK_SECRET avtomatik generatsiya qilinadi.
-4. TELEGRAM_WEBAPP_URL frontend static domenidan olinadi.
-5. BotFather’da Mini App domenini chess-uz-web.onrender.com (yoki sizning domeningiz) qilib sozlang.
-6. GitHub main branch push qilinganda Render auto-deploy yoqilgan bo‘lsa servislar yangilanadi.
+- React 18
+- TypeScript
+- Tailwind CSS 4
+- Vite
+- React Router
+- Lucide React
+- chess.js for chess rules and local board state
 
-## Lokal ishga tushirish
-- Python 3.11, Node.js 20+ va Stockfish o‘rnating.
-- .env.example ni .env ga nusxalang va BOT_TOKEN ni kiriting.
-- API: pip install -r requirements.txt so‘ng uvicorn app.api:app --reload.
-- Lokal bot polling: python -m app.bot (API lokal rejimda RENDER_EXTERNAL_URL bo‘lmasa webhook o‘rnatmaydi).
-- Frontend: cd web && npm install && npm run dev.
-- Docker Compose: docker compose up --build.
+## Features
 
-## Ma’lumotlar bazasi
-PostgreSQL ishlatilmaydi; SQLite ishlatiladi. Render Free fayl tizimi doimiy emas, shuning uchun restart/redeploy/instance almashtirilganda partiyalar va reytinglar yo‘qolishi mumkin. Production uchun Render persistent disk yoki tashqi PostgreSQL kerak. Joriy Blueprint bepul va disksiz holatda qoladi.
+- Home dashboard
+- Game setup for **Vs Bot** and **Vs Player**
+- Local chessboard preview
+- Lessons, statistics and leaderboard pages
+- Profile and appearance settings
+- Responsive layout for mobile and desktop
+- Telegram Mini App SDK initialization
 
-## Hozirgi cheklovlar
-- Bot bilan o‘yinda foydalanuvchi oq donalarda o‘ynaydi; rang tanlash hozircha qo‘llanmaydi.
-- Cheksiz vaqt nazorati yo‘q; 1–180 daqiqali partiyalar ishlaydi.
-- Kunlik puzzle hozircha ikki dona mate-in-one masalasini kunma-kun almashtiradi; katta puzzle katalogi va progress statistikasi hali yo‘q. Stockfish tahlili joriy pozitsiyani baholaydi, yurishma-yurish tahlil emas.
-- Durang taklifi Mini App ochiq turgan ikki o‘yinchi orasida ishlaydi; raqib taklifni yana bosib qabul qiladi.
-- ELO online (friend/random) partiyalarda oddiy ±16 qadam bilan o‘zgaradi; bot o‘yinlari ELO ga ta’sir qilmaydi.
-- Render Free + SQLite doimiy ma’lumot saqlash uchun production darajasida emas.
+> **Project status:** This repository currently contains the frontend foundation. Bot opponents, online matchmaking, accounts, saved games and live statistics are not connected yet. The backend will be added in a later phase.
 
-## Testlar
-GitHub Actions backend sintaksisi/unit testlarini va frontend Vite build'ini tekshiradi.
+## Getting started
+
+Requirements: Node.js 20 or newer and npm.
+
+```bash
+git clone https://github.com/javyoff24/EasyChess.git
+cd EasyChess/web
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+## Production build
+
+```bash
+cd web
+npm install
+npm run build
+npm run preview
+```
+
+The production files are generated in `web/dist`.
+
+## Project structure
+
+```text
+EasyChess/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── web/
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── src/
+│       ├── components/
+│       │   └── Layout.tsx
+│       ├── pages/
+│       │   ├── GamePage.tsx
+│       │   ├── HomePage.tsx
+│       │   ├── LeaderboardPage.tsx
+│       │   ├── LessonsPage.tsx
+│       │   ├── PlayPage.tsx
+│       │   ├── ProfilePage.tsx
+│       │   ├── SettingsPage.tsx
+│       │   └── StatsPage.tsx
+│       ├── App.tsx
+│       ├── index.css
+│       └── main.tsx
+└── README.md
+```
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and create a production build |
+| `npm run preview` | Preview the production build |
+
+## Roadmap
+
+- Complete click-to-move chessboard and legal move feedback
+- Integrate a chess engine for bot games
+- Add real-time online games and matchmaking
+- Add player accounts, game history and ratings
+- Build interactive lessons and puzzles
+
+## License
+
+No license has been added yet. All rights are reserved unless a license is added to this repository.
